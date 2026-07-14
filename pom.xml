@@ -1,0 +1,55 @@
+// XML 선언, Maven 빌드 도구 버전 정의
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+// Springboot 권장 Parent POM 설정
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/>
+    </parent>
+
+// 프로젝트 식별자 정의
+    <groupId>com.example</groupId>
+    <artifactId>demo</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>demo</name>
+    <description>Blue-Green Test Project</description>
+
+// Java Compile 버전 지정(17버전을 사용하도록 강제)
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+// 의존성 관리(프로젝트 수행을 위한 라이브러리 선언)
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+    </dependencies>
+
+// .jar 파일에 대한 빌드 설정
+    <build>
+    <plugins>
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <mainClass>com.example.demo.DemoApplication</mainClass>
+            </configuration>
+            <executions>
+                <execution>
+// Maven 빌드 결과에 Spring Boot가 실행할 수 잇는 구조를 적용한 jar 파일로 Repackage  별도의 Tomcat 없이도 java -jar demo-0.0.1-SNAPSHOT.jar 명령어로 웹서버 실행 가능
+                    <goals>
+                        <goal>repackage</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+    </build>
+</project>
